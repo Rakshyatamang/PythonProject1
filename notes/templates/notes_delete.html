@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="title has-text-centered">Delete Note</h1>
+        <div class="notification is-warning">
+            Are you sure you want to delete "<strong>{{ object.title }}</strong>"?
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="buttons">
+                <button type="submit" class="button is-danger">Yes, Delete</button>
+                <a href="{% url 'notes_list' %}" class="button is-light">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
