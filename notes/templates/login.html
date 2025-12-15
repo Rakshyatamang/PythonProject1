@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body>
+
+<section class="hero is-fullheight is-light">
+    <div class="hero-body">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-5">
+
+                    <div class="box">
+                        <h1 class="title has-text-centered">Login</h1>
+
+
+                        {% if error %}
+                        <div class="notification is-danger is-light">
+                            {{ error }}
+                        </div>
+                        {% endif %}
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!-- Role -->
+                            <div class="field">
+                                <label class="label">Login As</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="role" required>
+                                            <option value="">Select role</option>
+                                            <option value="admin">Admin</option>
+                                            <option value="council">Council</option>
+                                            <option value="contractor">Contractor</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="field">
+                                <label class="label">Username</label>
+                                <div class="control">
+                                    <input class="input" type="text" name="username" placeholder="Enter username" required>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="field">
+                                <label class="label">Password</label>
+                                <div class="control">
+                                    <input class="input" type="password" name="password" placeholder="Enter password" required>
+                                </div>
+                            </div>
+
+                            <!-- Button -->
+                            <div class="field">
+                                <div class="control">
+                                    <button class="button is-primary is-fullwidth">
+                                        Login
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr>
+                        <p class="has-text-centered is-size-7">
+                            Authorized users only. Contact administrator for access.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
